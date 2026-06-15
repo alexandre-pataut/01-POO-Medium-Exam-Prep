@@ -1,0 +1,57 @@
+{
+  "id": "06",
+  "title": "Roman Numbers",
+  "topics": ["parsing", "algorithms", "dictionaries"],
+  "description": "Implement two conversion functions: int_to_roman converts a positive integer (1–3999) to its Roman numeral string. roman_to_int converts a valid Roman numeral string back to an integer.",
+  "constraints": [
+    "Input range for int_to_roman: 1 to 3999 inclusive",
+    "Raise ValueError outside this range",
+    "roman_to_int must handle subtractive notation (IV, IX, XL, XC, CD, CM)",
+    "Input to roman_to_int is always valid (no need to validate)",
+    "No external libraries"
+  ],
+  "signatures": [
+    "def int_to_roman(n: int) -> str",
+    "def roman_to_int(s: str) -> int"
+  ],
+  "examples": [
+    {
+      "input": "int_to_roman(3)",
+      "output": "'III'"
+    },
+    {
+      "input": "int_to_roman(4)",
+      "output": "'IV'"
+    },
+    {
+      "input": "int_to_roman(1994)",
+      "output": "'MCMXCIV'"
+    },
+    {
+      "input": "roman_to_int('MCMXCIV')",
+      "output": "1994"
+    },
+    {
+      "input": "roman_to_int('IX')",
+      "output": "9"
+    }
+  ],
+  "success_criteria": [
+    "int_to_roman correct for 1–3999",
+    "int_to_roman raises ValueError outside range",
+    "roman_to_int handles all subtractive pairs",
+    "round-trip: roman_to_int(int_to_roman(n)) == n for all valid n"
+  ],
+  "files_to_produce": ["roman.py"],
+  "hints": [
+    "int_to_roman: use a sorted list of (value, symbol) pairs including subtractive combos.",
+    "roman_to_int: if current value < next value, subtract; otherwise add.",
+    "Subtractive pairs: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900."
+  ],
+  "common_errors": [
+    "Forgetting subtractive pairs in int_to_roman mapping.",
+    "roman_to_int iterating past the end of the string.",
+    "Not raising ValueError for out-of-range input."
+  ],
+  "time_limit_minutes": 35
+}

@@ -1,0 +1,51 @@
+{
+  "id": "09",
+  "title": "Word Frequency",
+  "topics": ["dictionaries", "sorting", "string manipulation", "algorithms"],
+  "description": "Implement a word frequency analyzer. Given a text string, count occurrences of each word (case-insensitive, punctuation stripped). Return results sorted by frequency descending, then alphabetically for ties.",
+  "constraints": [
+    "Case-insensitive: 'Hello' and 'hello' are the same word",
+    "Strip punctuation: only keep alphanumeric characters and apostrophes",
+    "top_n raises ValueError if n <= 0",
+    "No Counter from collections allowed",
+    "No external libraries"
+  ],
+  "signatures": [
+    "def count_words(text: str) -> dict[str, int]",
+    "def top_n(text: str, n: int) -> list[tuple[str, int]]",
+    "def frequency_report(text: str) -> str"
+  ],
+  "examples": [
+    {
+      "input": "count_words('Hello world hello')",
+      "output": "{'hello': 2, 'world': 1}"
+    },
+    {
+      "input": "top_n('the cat sat on the mat', 2)",
+      "output": "[('the', 2), ('cat', 1)]"
+    },
+    {
+      "input": "count_words('It\\'s a test. It\\'s fine!')",
+      "output": "{'it\\'s': 2, 'a': 1, 'test': 1, 'fine': 1}"
+    }
+  ],
+  "success_criteria": [
+    "count_words is case-insensitive",
+    "count_words strips punctuation correctly",
+    "top_n returns exactly n items sorted by freq desc then alpha",
+    "top_n raises ValueError for n <= 0",
+    "frequency_report returns a formatted multi-line string"
+  ],
+  "files_to_produce": ["word_freq.py"],
+  "hints": [
+    "Use re.sub(r\"[^a-z0-9']\", ' ', text.lower()) to clean the text.",
+    "Sort with key=lambda x: (-x[1], x[0]) for freq-desc then alpha-asc.",
+    "frequency_report can show a simple bar chart using '*' characters."
+  ],
+  "common_errors": [
+    "Not handling empty string input.",
+    "Splitting on whitespace leaving punctuation attached to words.",
+    "top_n returning more or fewer than n items."
+  ],
+  "time_limit_minutes": 35
+}

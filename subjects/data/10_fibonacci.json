@@ -1,0 +1,59 @@
+{
+  "id": "10",
+  "title": "Fibonacci",
+  "topics": ["recursion", "memoization", "algorithms", "complexity"],
+  "description": "Implement four variants of Fibonacci: naive recursive, memoized recursive, iterative, and a generator. The memoized version must use a manual dict (no functools.lru_cache). Analyze and document the complexity of each.",
+  "constraints": [
+    "fib_recursive must be purely recursive with no helper state",
+    "fib_memoized uses a dict cache, not lru_cache",
+    "fib_iterative uses O(1) space",
+    "fib_generator is a generator function (yield)",
+    "All raise ValueError for n < 0",
+    "fib(0) = 0, fib(1) = 1"
+  ],
+  "signatures": [
+    "def fib_recursive(n: int) -> int",
+    "def fib_memoized(n: int, memo: dict = None) -> int",
+    "def fib_iterative(n: int) -> int",
+    "def fib_generator(limit: int)",
+    "def fib_sequence(n: int) -> list[int]"
+  ],
+  "examples": [
+    {
+      "input": "fib_iterative(10)",
+      "output": "55"
+    },
+    {
+      "input": "list(fib_generator(8))",
+      "output": "[0, 1, 1, 2, 3, 5, 8, 13]"
+    },
+    {
+      "input": "fib_sequence(6)",
+      "output": "[0, 1, 1, 2, 3, 5, 8]"
+    },
+    {
+      "input": "fib_recursive(-1)",
+      "output": "ValueError: n must be >= 0"
+    }
+  ],
+  "success_criteria": [
+    "All four variants return correct values",
+    "fib_memoized does not use lru_cache",
+    "fib_iterative uses O(1) space (no list)",
+    "fib_generator yields values lazily",
+    "ValueError raised for n < 0",
+    "fib_sequence returns n+1 values (0 through n)"
+  ],
+  "files_to_produce": ["fibonacci.py"],
+  "hints": [
+    "fib_memoized: pass memo={} from the top call, then mutate and pass it down.",
+    "fib_generator: use 'a, b = b, a + b' pattern with a while loop.",
+    "fib_sequence(n): return first n+1 Fibonacci numbers, not 'up to n'."
+  ],
+  "common_errors": [
+    "Mutable default argument: def fib_memoized(n, memo={}) is a trap. Use None and create inside.",
+    "fib_generator yielding one too many or too few values.",
+    "fib_sequence off-by-one: fib_sequence(6) should return 7 elements."
+  ],
+  "time_limit_minutes": 35
+}

@@ -1,0 +1,69 @@
+{
+  "id": "07",
+  "title": "Animal Kingdom",
+  "topics": ["inheritance", "abstract classes", "polymorphism", "dunder methods"],
+  "description": "Design an Animal class hierarchy. Animal is an abstract base class. Dog, Cat, and Bird are concrete subclasses. A Kennel class manages a collection of animals with feeding and reporting functionality.",
+  "constraints": [
+    "Animal must be abstract (cannot be instantiated directly)",
+    "speak() and move() must be abstract methods",
+    "Each subclass must implement speak() and move()",
+    "Kennel.feed_all() calls speak() on every animal",
+    "Kennel supports len(), iteration, and __repr__",
+    "Use abc module"
+  ],
+  "signatures": [
+    "from abc import ABC, abstractmethod",
+    "class Animal(ABC):",
+    "    def __init__(self, name: str, age: int)",
+    "    @abstractmethod",
+    "    def speak(self) -> str",
+    "    @abstractmethod",
+    "    def move(self) -> str",
+    "    def describe(self) -> str",
+    "    def __repr__(self) -> str",
+    "class Dog(Animal): ...",
+    "class Cat(Animal): ...",
+    "class Bird(Animal): ...",
+    "class Kennel:",
+    "    def add(self, animal: Animal) -> None",
+    "    def remove(self, name: str) -> None",
+    "    def feed_all(self) -> list[str]",
+    "    def __len__(self) -> int",
+    "    def __iter__(self)",
+    "    def __repr__(self) -> str"
+  ],
+  "examples": [
+    {
+      "input": "d = Dog('Rex', 3); print(d.speak())",
+      "output": "Rex says: Woof!"
+    },
+    {
+      "input": "k = Kennel(); k.add(Dog('Rex', 3)); k.add(Cat('Mimi', 2)); print(len(k))",
+      "output": "2"
+    },
+    {
+      "input": "Animal('x', 1)",
+      "output": "TypeError: Can't instantiate abstract class Animal"
+    }
+  ],
+  "success_criteria": [
+    "Animal cannot be instantiated",
+    "Dog, Cat, Bird have distinct speak() and move()",
+    "describe() returns formatted string with name and age",
+    "Kennel.feed_all() returns list of speak() results",
+    "Kennel.remove() raises ValueError if name not found",
+    "Kennel supports len() and iteration"
+  ],
+  "files_to_produce": ["animals.py"],
+  "hints": [
+    "from abc import ABC, abstractmethod",
+    "describe() can be implemented in Animal since it uses self.name and self.age.",
+    "Kennel stores animals in a list internally."
+  ],
+  "common_errors": [
+    "Forgetting @abstractmethod decorator — Python won't enforce the contract.",
+    "Kennel.remove() not raising ValueError when animal not found.",
+    "speak() returning None instead of a string."
+  ],
+  "time_limit_minutes": 40
+}

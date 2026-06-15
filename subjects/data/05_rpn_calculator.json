@@ -1,0 +1,55 @@
+{
+  "id": "05",
+  "title": "RPN Calculator",
+  "topics": ["parsing", "data structures", "algorithms", "classes"],
+  "description": "Implement a Reverse Polish Notation (RPN) calculator. Given a string expression like '3 4 + 2 *', evaluate it and return the numeric result. Supported operators: + - * / ** (power). Also implement a standard infix-to-RPN converter.",
+  "constraints": [
+    "No eval() or compile() allowed",
+    "Tokens are space-separated",
+    "Division by zero must raise ZeroDivisionError",
+    "Unknown token must raise ValueError",
+    "Operands are integers or floats",
+    "Result is a float"
+  ],
+  "signatures": [
+    "def evaluate_rpn(expression: str) -> float",
+    "def infix_to_rpn(expression: str) -> str"
+  ],
+  "examples": [
+    {
+      "input": "evaluate_rpn('3 4 +')",
+      "output": "7.0"
+    },
+    {
+      "input": "evaluate_rpn('5 1 2 + 4 * + 3 -')",
+      "output": "14.0"
+    },
+    {
+      "input": "evaluate_rpn('2 3 **')",
+      "output": "8.0"
+    },
+    {
+      "input": "infix_to_rpn('3 + 4 * 2')",
+      "output": "'3 4 2 * +'"
+    }
+  ],
+  "success_criteria": [
+    "evaluate_rpn handles all 5 operators",
+    "evaluate_rpn raises ZeroDivisionError on /0",
+    "evaluate_rpn raises ValueError on unknown token",
+    "infix_to_rpn uses shunting-yard algorithm",
+    "infix_to_rpn respects operator precedence"
+  ],
+  "files_to_produce": ["rpn.py"],
+  "hints": [
+    "For evaluate_rpn: use a stack. For each token, push numbers, pop two for operators.",
+    "Shunting-yard: use an output queue and an operator stack. Pop operators with higher/equal precedence.",
+    "Precedence: ** > * / > + -"
+  ],
+  "common_errors": [
+    "Wrong operand order: it's stack.pop() for right operand, then stack.pop() for left.",
+    "Not handling ** right-associativity in shunting-yard.",
+    "Returning int instead of float."
+  ],
+  "time_limit_minutes": 45
+}

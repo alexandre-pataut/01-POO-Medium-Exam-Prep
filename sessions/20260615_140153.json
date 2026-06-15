@@ -1,0 +1,13 @@
+{
+  "id": "20260615_140153",
+  "name": "mysession",
+  "subject_id": "02",
+  "duration_minutes": 30,
+  "mode": "exam",
+  "created_at": "2026-06-15T14:01:53.193608",
+  "status": "active",
+  "score": null,
+  "passed": null,
+  "elapsed_seconds": 0,
+  "attempts": []
+}

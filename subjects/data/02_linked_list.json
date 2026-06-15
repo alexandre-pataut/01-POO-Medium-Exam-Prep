@@ -1,0 +1,60 @@
+{
+  "id": "02",
+  "title": "Linked List",
+  "topics": ["classes", "dunder methods", "data structures", "pointers"],
+  "description": "Implement a singly linked list with a Node class and a LinkedList class. Support appending, prepending, removing by value, searching, and iteration. Do not use any built-in list internally.",
+  "constraints": [
+    "Node class must store value and next pointer",
+    "LinkedList internal state: only head and size",
+    "remove(val) removes the FIRST occurrence only",
+    "remove(val) raises ValueError if not found",
+    "No built-in list or deque allowed inside the implementation"
+  ],
+  "signatures": [
+    "class Node:",
+    "    def __init__(self, value)",
+    "class LinkedList:",
+    "    def append(self, value) -> None",
+    "    def prepend(self, value) -> None",
+    "    def remove(self, value) -> None",
+    "    def find(self, value) -> bool",
+    "    def __len__(self) -> int",
+    "    def __iter__(self)",
+    "    def __str__(self) -> str"
+  ],
+  "examples": [
+    {
+      "input": "ll = LinkedList(); ll.append(1); ll.append(2); ll.append(3); print(ll)",
+      "output": "1 -> 2 -> 3 -> None"
+    },
+    {
+      "input": "ll = LinkedList(); ll.prepend(3); ll.prepend(2); ll.prepend(1); print(len(ll))",
+      "output": "3"
+    },
+    {
+      "input": "ll = LinkedList(); ll.append(1); ll.append(2); ll.remove(1); print(ll)",
+      "output": "2 -> None"
+    }
+  ],
+  "success_criteria": [
+    "append adds to the tail",
+    "prepend adds to the head",
+    "remove deletes first occurrence, raises ValueError if missing",
+    "find returns True/False",
+    "__len__ is O(1)",
+    "__iter__ walks all nodes",
+    "__str__ shows '1 -> 2 -> None' format"
+  ],
+  "files_to_produce": ["linked_list.py"],
+  "hints": [
+    "Keep a tail pointer to make append O(1).",
+    "Decrement self._size on every remove.",
+    "__iter__ should yield node values, not Node objects."
+  ],
+  "common_errors": [
+    "O(n) __len__ by counting at call time instead of maintaining a counter.",
+    "Forgetting to update self._head when removing the head node.",
+    "Not handling single-element list edge case in remove()."
+  ],
+  "time_limit_minutes": 45
+}

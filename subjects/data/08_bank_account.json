@@ -1,0 +1,62 @@
+{
+  "id": "08",
+  "title": "Bank Account",
+  "topics": ["classes", "exceptions", "dunder methods", "history"],
+  "description": "Implement a BankAccount class with deposit, withdrawal, transfer, and transaction history. Define custom exceptions InsufficientFunds and InvalidAmount. The account must support comparison operators based on balance.",
+  "constraints": [
+    "Balance cannot go negative",
+    "Amounts must be strictly positive, else raise InvalidAmount",
+    "Withdrawal > balance raises InsufficientFunds",
+    "All transactions are logged in history with timestamp and type",
+    "No external libraries"
+  ],
+  "signatures": [
+    "class InvalidAmount(Exception): ...",
+    "class InsufficientFunds(Exception): ...",
+    "class BankAccount:",
+    "    def __init__(self, owner: str, initial_balance: float = 0.0)",
+    "    def deposit(self, amount: float) -> float",
+    "    def withdraw(self, amount: float) -> float",
+    "    def transfer(self, target: 'BankAccount', amount: float) -> None",
+    "    @property",
+    "    def balance(self) -> float",
+    "    def get_history(self) -> list[dict]",
+    "    def __repr__(self) -> str",
+    "    def __lt__(self, other: 'BankAccount') -> bool",
+    "    def __eq__(self, other: 'BankAccount') -> bool"
+  ],
+  "examples": [
+    {
+      "input": "a = BankAccount('Alice', 100); a.deposit(50); print(a.balance)",
+      "output": "150.0"
+    },
+    {
+      "input": "a = BankAccount('Alice', 10); a.withdraw(50)",
+      "output": "InsufficientFunds: balance 10.0, requested 50.0"
+    },
+    {
+      "input": "a = BankAccount('Alice', 100); b = BankAccount('Bob', 0); a.transfer(b, 40); print(b.balance)",
+      "output": "40.0"
+    }
+  ],
+  "success_criteria": [
+    "deposit/withdraw return new balance",
+    "transfer reduces sender, increases recipient atomically",
+    "InsufficientFunds raised with informative message",
+    "InvalidAmount raised for amounts <= 0",
+    "history records type, amount, balance_after, timestamp",
+    "__lt__ and __eq__ compare by balance"
+  ],
+  "files_to_produce": ["bank.py"],
+  "hints": [
+    "Store history as a list of dicts: {'type': 'deposit', 'amount': x, 'balance': y, 'time': ...}",
+    "transfer() should call withdraw() and deposit() to reuse validation.",
+    "Use datetime.now().isoformat() for timestamps."
+  ],
+  "common_errors": [
+    "transfer() not being atomic — crashing after withdraw but before deposit.",
+    "Mutable default argument: def __init__(self, history=[]) is a classic Python trap.",
+    "Comparing floats with == for balances — acceptable here, but know the risk."
+  ],
+  "time_limit_minutes": 40
+}

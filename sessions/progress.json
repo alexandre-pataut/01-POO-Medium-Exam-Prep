@@ -1,0 +1,14 @@
+{
+  "01": {
+    "attempts": 6,
+    "best_score": 0.9,
+    "status": "passed",
+    "last_attempt": "2026-06-15T18:41:30.779924"
+  },
+  "02": {
+    "attempts": 1,
+    "best_score": 0.4,
+    "status": "failed",
+    "last_attempt": "2026-06-15T14:01:53.191332"
+  }
+}

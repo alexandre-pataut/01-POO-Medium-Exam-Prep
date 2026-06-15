@@ -1,0 +1,60 @@
+{
+  "id": "12",
+  "title": "Decorators",
+  "topics": ["higher-order functions", "closures", "decorators", "functools"],
+  "description": "Implement three utility decorators from scratch: @timer measures execution time, @retry(n) retries a function up to n times on exception, @memoize caches results by arguments. Also implement @validate_args that checks argument types from annotations.",
+  "constraints": [
+    "No functools.lru_cache for @memoize",
+    "@retry must accept the number of attempts as argument",
+    "@timer must not affect the return value",
+    "@validate_args uses function annotations for type checking",
+    "All decorators must preserve __name__ and __doc__ of the wrapped function",
+    "Use functools.wraps"
+  ],
+  "signatures": [
+    "import functools, time",
+    "def timer(func)",
+    "def retry(n: int, exceptions: tuple = (Exception,))",
+    "def memoize(func)",
+    "def validate_args(func)"
+  ],
+  "examples": [
+    {
+      "input": "@timer\\ndef slow(): time.sleep(0.01)\\nslow()  # prints elapsed time",
+      "output": "slow took 0.01s"
+    },
+    {
+      "input": "@retry(3)\\ndef flaky(): raise ValueError('oops')\\nflaky()",
+      "output": "ValueError after 3 attempts"
+    },
+    {
+      "input": "@memoize\\ndef fib(n): return n if n<2 else fib(n-1)+fib(n-2)\\nfib(30)",
+      "output": "832040"
+    },
+    {
+      "input": "@validate_args\\ndef add(x: int, y: int) -> int: return x + y\\nadd('a', 1)",
+      "output": "TypeError: argument 'x' expected int, got str"
+    }
+  ],
+  "success_criteria": [
+    "@timer prints elapsed time, returns original value",
+    "@retry retries n times, then re-raises the last exception",
+    "@memoize caches results correctly",
+    "@validate_args raises TypeError on wrong types",
+    "All decorators preserve __name__ via functools.wraps",
+    "@retry accepts custom exception tuple"
+  ],
+  "files_to_produce": ["decorators.py"],
+  "hints": [
+    "functools.wraps(func) inside the wrapper preserves metadata.",
+    "For @memoize: use a dict keyed by args tuple. Handle unhashable args with try/except.",
+    "For @validate_args: use func.__annotations__ to get type hints.",
+    "For @retry: catch exceptions in a loop, re-raise after n failures."
+  ],
+  "common_errors": [
+    "Forgetting functools.wraps — breaks __name__, __doc__.",
+    "@retry raising on the first failure instead of after n attempts.",
+    "@memoize not handling functions with no arguments (empty tuple key is fine)."
+  ],
+  "time_limit_minutes": 40
+}

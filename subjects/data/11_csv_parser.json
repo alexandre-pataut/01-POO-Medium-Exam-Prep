@@ -1,0 +1,58 @@
+{
+  "id": "11",
+  "title": "CSV Parser",
+  "topics": ["parsing", "file I/O", "classes", "string manipulation"],
+  "description": "Implement a CSV reader and writer without using the csv module. The CSVReader class reads a file and returns rows as list[dict] using the first row as headers. The CSVWriter class writes list[dict] to a file. Handle quoted fields containing commas.",
+  "constraints": [
+    "No import csv allowed",
+    "First row is always the header",
+    "Fields may be quoted with double quotes",
+    "Quoted fields may contain commas",
+    "Empty file returns empty list",
+    "Delimiter is comma by default, configurable"
+  ],
+  "signatures": [
+    "class CSVReader:",
+    "    def __init__(self, filepath: str, delimiter: str = ',')",
+    "    def read(self) -> list[dict]",
+    "    def __iter__(self)",
+    "class CSVWriter:",
+    "    def __init__(self, filepath: str, fieldnames: list[str], delimiter: str = ',')",
+    "    def write(self, rows: list[dict]) -> None",
+    "    def append_row(self, row: dict) -> None",
+    "def parse_line(line: str, delimiter: str = ',') -> list[str]"
+  ],
+  "examples": [
+    {
+      "input": "parse_line('Alice,30,Paris')",
+      "output": "['Alice', '30', 'Paris']"
+    },
+    {
+      "input": "parse_line('\"Smith, John\",25,Lyon')",
+      "output": "['Smith, John', '25', 'Lyon']"
+    },
+    {
+      "input": "CSVReader('data.csv').read()  # file: name,age\\nAlice,30",
+      "output": "[{'name': 'Alice', 'age': '30'}]"
+    }
+  ],
+  "success_criteria": [
+    "parse_line handles quoted fields with commas",
+    "CSVReader returns list of dicts with header as keys",
+    "CSVWriter writes valid CSV with header",
+    "append_row adds a single row without rewriting the file",
+    "Round-trip: write then read returns same data"
+  ],
+  "files_to_produce": ["csv_parser.py"],
+  "hints": [
+    "parse_line: use a state machine with an 'in_quotes' boolean flag.",
+    "append_row should use 'a' mode and only write header on first creation.",
+    "Strip newline characters from lines when reading."
+  ],
+  "common_errors": [
+    "Forgetting to strip '\\n' and '\\r' from lines.",
+    "Not handling escaped double quotes ('\"\"' inside a quoted field).",
+    "append_row writing the header every time instead of just once."
+  ],
+  "time_limit_minutes": 45
+}

@@ -1,0 +1,56 @@
+{
+  "id": "01",
+  "title": "Stack",
+  "topics": ["classes", "dunder methods", "data structures"],
+  "description": "Implement a Stack class (LIFO) without using collections.deque. The stack must be generic (store any type). It must raise appropriate exceptions on illegal operations.",
+  "constraints": [
+    "No import allowed (no deque, no queue)",
+    "Internal storage must be a list",
+    "pop() and peek() on empty stack must raise IndexError",
+    "__repr__ must show the stack contents top-to-bottom"
+  ],
+  "signatures": [
+    "class Stack:",
+    "    def push(self, item) -> None",
+    "    def pop(self) -> any",
+    "    def peek(self) -> any",
+    "    def is_empty(self) -> bool",
+    "    def __len__(self) -> int",
+    "    def __repr__(self) -> str",
+    "    def __iter__(self)"
+  ],
+  "examples": [
+    {
+      "input": "s = Stack(); s.push(1); s.push(2); s.push(3); print(s)",
+      "output": "Stack([3, 2, 1])"
+    },
+    {
+      "input": "s = Stack(); s.push('a'); s.push('b'); print(s.pop()); print(len(s))",
+      "output": "b\n1"
+    },
+    {
+      "input": "s = Stack(); s.pop()",
+      "output": "IndexError: pop from empty stack"
+    }
+  ],
+  "success_criteria": [
+    "push/pop/peek work correctly",
+    "is_empty returns True on empty stack",
+    "__len__ returns element count",
+    "__repr__ shows top-first order",
+    "__iter__ iterates top-to-bottom",
+    "pop/peek raise IndexError on empty stack"
+  ],
+  "files_to_produce": ["stack.py"],
+  "hints": [
+    "Store items in a list; the last element is the top.",
+    "__iter__ can yield items in reversed order.",
+    "Use self._items internally to encapsulate state."
+  ],
+  "common_errors": [
+    "Confusing push/pop direction (bottom vs top of list).",
+    "Forgetting to raise IndexError when popping empty stack.",
+    "__repr__ showing bottom-first instead of top-first."
+  ],
+  "time_limit_minutes": 40
+}
